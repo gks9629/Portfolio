@@ -1,457 +1,163 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Kishore G — Civil Engineering student portfolio">
-  <title>Kishore G | Civil Engineering Portfolio</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#0b1220" name="theme-color"/>
+<meta content="Kishore G — Civil Engineering student portfolio" name="description"/>
+<title>Kishore G | Civil Engineering Portfolio</title>
 
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #08111f;
-      --panel: rgba(16, 28, 48, .75);
-      --panel-border: rgba(191, 219, 254, .15);
-      --text: #e8eef8;
-      --muted: #aab8cc;
-      --blue: #77aaff;
-      --cyan: #71e2df;
-      --radius: 22px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 15% 8%, rgba(38, 110, 232, .2), transparent 35%),
-        radial-gradient(ellipse at 85% 28%, rgba(40, 208, 196, .12), transparent 32%),
-        var(--bg);
-      font: 16px/1.7 "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-
-    .orb {
-      position: fixed;
-      z-index: -1;
-      width: 330px;
-      height: 330px;
-      border-radius: 50%;
-      filter: blur(85px);
-      opacity: .17;
-      pointer-events: none;
-      animation: drift 15s ease-in-out infinite alternate;
-    }
-
-    .orb.one { top: 18%; left: -180px; background: #3184ff; }
-    .orb.two { top: 55%; right: -180px; background: #35d6c7; animation-delay: -6s; }
-
-    @keyframes drift {
-      to { transform: translate(55px, 35px) scale(1.15); }
-    }
-
-    .wrap { width: min(1080px, calc(100% - 36px)); margin: auto; }
-
-    header { padding: 22px 0 54px; }
-
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 13px 18px;
-      border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      background: rgba(10, 20, 36, .62);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    .brand { font-weight: 750; letter-spacing: .04em; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; color: var(--muted); font-size: .92rem; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: white; }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.5fr .8fr;
-      align-items: center;
-      gap: 40px;
-      padding: 75px 0 20px;
-    }
-
-    .eyebrow {
-      margin-bottom: 12px;
-      color: var(--cyan);
-      font-size: .88rem;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    h1 { font-size: clamp(2.8rem, 7vw, 5.3rem); line-height: 1.05; letter-spacing: -.05em; }
-    .gradient-text {
-      color: transparent;
-      background: linear-gradient(100deg, #a9caff, #6fe3db);
-      background-clip: text;
-      -webkit-background-clip: text;
-    }
-
-    .hero p { max-width: 650px; margin-top: 20px; color: var(--muted); font-size: 1.08rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
-
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 44px;
-      padding: 10px 17px;
-      border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      color: var(--text);
-      background: rgba(255,255,255,.06);
-      cursor: pointer;
-      transition: transform .2s ease, background .2s ease;
-    }
-
-    .button:hover:not(:disabled) { transform: translateY(-2px); background: rgba(119,170,255,.16); }
-    .button.primary { color: #08111f; border-color: transparent; background: linear-gradient(100deg, #a9caff, #71e2df); font-weight: 700; }
-    .button:disabled { opacity: .45; cursor: not-allowed; }
-
-    .hero-card, .panel, .card {
-      border: 1px solid var(--panel-border);
-      background: var(--panel);
-      box-shadow: 0 18px 55px rgba(0,0,0,.18);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    .hero-card {
-      padding: 25px;
-      border-radius: var(--radius);
-      transform: rotate(1deg);
-    }
-
-    .hero-card h2 { margin-bottom: 14px; font-size: 1rem; }
-    .quick-facts { display: grid; gap: 12px; color: var(--muted); font-size: .95rem; }
-    .quick-facts strong { display: block; color: var(--text); }
-
-    main { padding-bottom: 30px; }
-    section { margin: 26px 0; scroll-margin-top: 24px; }
-
-    .panel { padding: clamp(22px, 4vw, 36px); border-radius: var(--radius); }
-    .section-heading { margin-bottom: 20px; }
-    .section-heading h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; }
-    .section-heading p, .muted { color: var(--muted); }
-
-    .education, .project, .certificate {
-      padding: 19px;
-      border: 1px solid rgba(191,219,254,.12);
-      border-radius: 16px;
-      background: rgba(255,255,255,.035);
-    }
-
-    .education + .education, .project + .project, .certificate + .certificate { margin-top: 13px; }
-    h3 { margin-bottom: 5px; color: #c6dcff; font-size: 1.08rem; }
-    .education p, .project p, .certificate p { color: var(--muted); }
-
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill {
-      padding: 7px 13px;
-      border: 1px solid rgba(119,170,255,.2);
-      border-radius: 999px;
-      color: #d8e7ff;
-      background: rgba(86,145,235,.1);
-      font-size: .92rem;
-    }
-
-    .cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-    .certificate { display: flex; flex-direction: column; align-items: flex-start; }
-    .certificate .button { margin-top: 14px; }
-
-    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-
-    footer { padding: 28px 0 35px; color: var(--muted); text-align: center; font-size: .9rem; }
-
-    dialog {
-      width: min(1000px, calc(100% - 24px));
-      height: min(85vh, 780px);
-      margin: auto;
-      padding: 0;
-      overflow: hidden;
-      border: 1px solid var(--panel-border);
-      border-radius: 18px;
-      color: var(--text);
-      background: #0d1829;
-    }
-
-    dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(5px); }
-    .viewer-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; }
-    .viewer-head button { padding: 5px 12px; border: 1px solid var(--panel-border); border-radius: 9px; color: white; background: transparent; cursor: pointer; }
-    #certificateFrame { width: 100%; height: calc(100% - 58px); border: 0; background: white; }
-
-    @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; padding-top: 55px; }
-      .hero-card { transform: none; }
-      nav { align-items: flex-start; flex-direction: column; border-radius: 20px; }
-      .nav-links { gap: 12px 18px; }
-      .cert-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
-</head>
-
+<link href="style.css" rel="stylesheet"/></head>
 <body>
-  <div class="orb one" aria-hidden="true"></div>
-  <div class="orb two" aria-hidden="true"></div>
+<div aria-hidden="true" class="orb one"></div>
+<div aria-hidden="true" class="orb two"></div>
 
-  <header class="wrap">
-    <nav aria-label="Main navigation">
-      <a class="brand" href="#home">KISHORE G</a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-
-    <div class="hero" id="home">
-      <div>
-        <div class="eyebrow">Civil Engineering Student · Tiruchirappalli, India</div>
-        <h1>Kishore <span class="gradient-text">G</span></h1>
-        <p>
-          Final-year B.E. Civil Engineering student interested in structural analysis,
-          sustainable construction, and practical site experience.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">Explore my work</a>
-          <a class="button" href="#contact">Get in touch</a>
-        </div>
-      </div>
-
-      <aside class="hero-card" aria-label="Profile highlights">
-        <h2>Profile highlights</h2>
-        <div class="quick-facts">
-          <div><strong>Focus</strong>Structural analysis & sustainable construction</div>
-          <div><strong>Tools</strong>AutoCAD, STAAD.Pro, Revit, MS Excel</div>
-          <div><strong>Location</strong>Tiruchirappalli, India</div>
-        </div>
-      </aside>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="panel" id="about">
-      <div class="section-heading">
-        <h2>About me</h2>
-      </div>
-      <p class="muted">
-        I’m a Civil Engineering student passionate about structural analysis,
-        sustainable construction, and practical site experience. I enjoy solving
-        real-world problems, learning new software tools, and collaborating on
-        multidisciplinary teams.
-      </p>
-    </section>
-
-    <section class="panel" id="education">
-      <div class="section-heading"><h2>Education</h2></div>
-      <article class="education">
-        <h3>B.E. Civil Engineering</h3>
-        <p>University College of Engineering, BIT Campus, Trichy · 2023–Present</p>
-        <h4>Relevant courses : Structural Analysis, Foundation Engineering, Concrete Technology</h4>
-      </article>
-      <article class="education">
-        <h3>Higher Secondary Education</h3>
-        <p>Government Higher Secondary School, R. Pudupalayam, Rasipuram, Namakkal</p>
-      </article>
-      <article class="education">
-        <h3>Secondary School Leaving Certificate</h3>
-        <p>Sri Vidya Mandir Matric Hr. Sec. School, Rasipuram, Namakkal</p>
-      </article>
-    </section>
-
-    <section class="panel" id="skills">
-      <div class="section-heading"><h2>Skills</h2></div>
-      <div class="skills">
-        <span class="skill">AutoCAD</span>
-        <span class="skill">STAAD.Pro</span>
-        <span class="skill">MS Excel</span>
-        <span class="skill">Microsoft Office</span>
-        <span class="skill">Site Supervision</span>
-        <span class="skill">Technical Communication</span>
-        <span class="skill">Revit</span>
-        <span class="skill">Digital Marketing</span>
-      </div>
-    </section>
-
-    <section class="panel" id="projects">
-      <div class="section-heading"><h2>Projects & experience</h2></div>
-      <article class="project">
-        <h3>Soil Stabilization Using Waste Materials</h3>
-        <p><strong>Role:</strong> Lead · College mini project</p>
-        <p>Investigated fly ash and lime for improving subgrade bearing capacity, performed laboratory tests, and prepared recommendations.</p>
-      </article>
-      <article class="project">
-        <h3>Residential Building Design — Training</h3>
-        <p><strong>Role:</strong> Internship task</p>
-        <p>Worked on basic framing and quantity estimation using AutoCAD and manual calculations.</p>
-      </article>
-    </section>
-
-    <section class="panel" id="certificates">
-      <div class="section-heading">
-        <h2>Certificates</h2>
-        <p>Add your certificate files below to let visitors view them.</p>
-      </div>
-      <div class="cert-grid" id="certificateList"></div>
-    </section>
-    <section class="panel" id="contact">
-      <div class="section-heading"><h2>Contact</h2></div>
-      <div class="contact-links">
-<div style="display: flex; gap: 24px; align-items: center; justify-content: center; font-family: Arial, sans-serif; flex-wrap: wrap; padding: 10px;">
+<nav aria-label="Main navigation" class="dock glass"><a data-icon="home" href="#home"><span>Home</span></a><a data-icon="about" href="#about"><span>About Me</span></a><a data-icon="education" href="#education"><span>Education</span></a><a data-icon="skills" href="#skills"><span>Skills</span></a><a data-icon="software" href="#software"><span>Software Skills</span></a><a data-icon="projects" href="#projects"><span>Projects</span></a><a data-icon="certificates" href="#certificates"><span>Certifications</span></a><a data-icon="resume" href="#resume"><span>Resume</span></a><a data-icon="contact" href="#contact"><span>Contact</span></a></nav><main class="wrap" id="main">
+<section class="home" id="home"><h1>Kishore G</h1><svg aria-hidden="true" class="truss" viewbox="0 0 400 60"><path d="M10 50H390L340 10H60L10 50M60 10L110 50L160 10L210 50L260 10L310 50L340 10" pathlength="1"></path></svg></section>
+<section class="panel glass" id="about">
+<div class="section-heading"><h2>About me</h2></div><div class="intro"><div class="eyebrow">Civil Engineering Student</div><div class="eyebrow">Rasipuram, Namakkal</div><p>Final-year B.E. Civil Engineering student interested in structural analysis, sustainable construction, Designing &amp; Detailing.</p><div class="hero-actions">
+<a class="button primary" href="#projects">Explore my work</a>
+<a class="button" href="#contact">Get in touch</a>
+</div></div>
+<p class="muted">I’m a Civil Engineering student passionate about structural analysis, sustainable construction, with hands-on experience across AutoCAD, Revit, and ArchiCAD, having modeled projects from residential layouts to G+6 commercial buildings. Proficient in Microsoft Office Suite for technical documentation and data analysis. I enjoy solving real-world problems, learning new software tools, and collaborating on multidisciplinary teams.</p>
+</section>
+<section class="panel glass" id="education">
+<div class="section-heading"><h2>Education</h2></div>
+<article class="education">
+<h3>B.E. Civil Engineering</h3>
+<p>University College of Engineering, BIT Campus, Trichy · 2023–Present</p>
+<h4>Relevant courses : Structural Analysis, Foundation Engineering, Concrete Technology</h4>
+</article>
+<article class="education">
+<h3>Higher Secondary Education</h3>
+<p>Government Higher Secondary School, R. Pudupalayam, Rasipuram, Namakkal</p>
+</article>
+<article class="education">
+<h3>Secondary School Leaving Certificate</h3>
+<p>Sri Vidya Mandir Matric Hr. Sec. School, Rasipuram, Namakkal</p>
+</article>
+</section>
+<section class="panel glass" id="skills">
+<div class="section-heading"><h2>Skills</h2></div>
+<div class="skills-section">
+<div class="skills-container">
+<div class="skills-heading">
+<span class="sub-heading">WHAT I KNOW</span>
+<h2>My <span>Technical Skills</span></h2>
+<p>Engineering software knowledge and technical competencies in Civil and Structural Engineering.</p>
+</div>
 
 
-   <a href="mailto:kishoreganesan049@outlook.com" aria-label="Email Me" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fcfbfb;">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-  </a>
+<div class="skills-title"><span>01</span><h3>Civil Engineering</h3></div>
+<div class="technical-grid">
+<div class="technical-card"><span>01</span><h4>Building Planning</h4><p>Residential &amp; Commercial Layouts</p></div>
+<div class="technical-card"><span>02</span><h4>Quantity Estimation</h4><p>Basic Quantity Calculations</p></div>
+<div class="technical-card"><span>03</span><h4>Concrete Technology</h4><p>Concrete Materials &amp; Properties</p></div>
+<div class="technical-card"><span>04</span><h4>Reinforcement Detailing</h4><p>Basic Steel Reinforcement Details</p></div>
+<div class="technical-card"><span>05</span><h4>Construction Materials</h4><p>Properties &amp; Applications</p></div>
+<div class="technical-card"><span>06</span><h4>Surveying</h4><p>Fundamental Surveying Knowledge</p></div>
+</div>
+<div class="skills-title"><span>02</span><h3>Structural Engineering</h3></div>
+<div class="technical-grid">
+<div class="technical-card"><span>01</span><h4>Structural Systems</h4><p>Basic Structural Concepts</p></div>
+<div class="technical-card"><span>02</span><h4>Beam &amp; Column Concepts</h4><p>Structural Load Transfer</p></div>
+<div class="technical-card"><span>03</span><h4>Structural Drawings</h4><p>Reading &amp; Interpretation</p></div>
+<div class="technical-card"><span>04</span><h4>Foundation Systems</h4><p>Basic Foundation Knowledge</p></div>
+<div class="technical-card"><span>05</span><h4>Steel Reinforcement</h4><p>Basic Reinforcement Knowledge</p></div>
+<div class="technical-card"><span>06</span><h4>Load Transfer</h4><p>Slab, Beam, Column &amp; Foundation</p></div>
+</div>
+</div>
+</div>
+</section><section class="panel glass" id="software"><div class="section-heading"><h2>Software Skills</h2></div><div class="software-grid">
+<div class="software-card">
+<div class="software-logo"><img alt="AutoCAD Logo" data-fallback="CAD" src="https://cdn.simpleicons.org/autocad/E51050"/></div>
+<h4>AutoCAD</h4><p>2D Drafting &amp; Technical Drawings</p><span class="level intermediate">Intermediate</span>
+</div>
+<div class="software-card">
+<div class="software-logo"><img alt="Autodesk Logo" data-fallback="RVT" src="https://cdn.simpleicons.org/autodesk/0696D7"/></div>
+<h4>Autodesk Revit</h4><p>BIM &amp; 3D Building Modelling</p><span class="level intermediate">Intermediate</span>
+</div>
+<div class="software-card">
+<div class="software-logo"><img alt="Microsoft Excel Logo" data-fallback="XLS" src="https://cdn.simpleicons.org/microsoftexcel/217346"/></div>
+<h4>Microsoft Office</h4><p>Data Handling &amp; Calculations on Excel</p><span class="level basic">Intermediate</span>
+</div>
+<div class="software-card">
+<div class="software-logo"><img alt="SketchUp Logo" data-fallback="SKP" src="https://cdn.simpleicons.org/sketchup/005F9E"/></div>
+<h4>SketchUp</h4><p>3D Visualization</p><span class="level learning">Learning</span>
+</div>
+<div class="software-card">
+<div class="software-logo"><img alt="Tekla Structures Logo" data-fallback="TEKLA" src="https://cdn.simpleicons.org/tekla"/></div>
+<h4>Tekla Structures</h4><p>Structural BIM &amp; 3D Detailing(Learning)</p><span class="level intermediate">Basics</span>
+</div>
+<div class="software-card">
+<div class="software-logo"><img alt="STAAD.Pro Software Logo" data-fallback="STAAD" src="images/staad-pro-logo.png"/></div>
+<h4>STAAD.Pro</h4><p>Structural Analysis &amp; Design</p><span class="level beginner">Beginner</span>
+</div>
+</div></section>
+<section class="panel glass" id="projects">
+<div class="section-heading"><h2>Projects &amp; experience</h2></div>
+<article class="project">
+<h3>Soil Stabilization Using Waste Materials</h3>
+<p><strong>Role:</strong> Lead · College mini project</p>
+<p>Investigated fly ash and lime for improving subgrade bearing capacity, performed laboratory tests, and prepared recommendations.</p>
+</article>
+<article class="project">
+<h3>Residential Building Design Planning using AutoCAD</h3>
+<p>– Prepared architectural floor plans, elevations, and sections using AutoCAD.</p>
+<p>– Applied drafting standards, annotations, and dimensioning techniques.</p>
+<p>– Worked on basic framing and quantity estimation using AutoCAD and manual calculations.</p>
+<span class="tag">AutoCAD</span></article>
+<article class="project">
+<h3>Admin Block(G+4) using Autodesk Revit(Architecture)</h3>
+<p>– Developed a BIM model of a G+4 administrative building.</p>
+<p>– Created floor plans, elevations, sections, and 3D architectural views.</p>
+<p>– Generated project documentation using Revit.</p>
+<span class="tag">Autodesk Revit</span></article>
+<article class="project">
+<h3>Commercial Building (G+6) using ArchiCAD</h3>
+<p>– Designed a G+6 commercial building using BIM.</p>
+<p>– Produced floor plans, elevations, sections, and 3D visualization.</p>
+<p>– Prepared architectural documentation using ARCHICAD.</p>
+<span class="tag">ArchiCAD</span></article>
+</section>
+<section class="panel glass" id="certificates">
+<div class="section-heading"><h2>Certificates</h2></div>
+<div class="cert-grid" id="certificateList"></div>
+</section>
+<section class="panel glass" id="resume"><div class="section-heading"><h2>Resume</h2></div><p class="muted" id="resumeNote">Resume file not added yet.</p><a class="button primary" download="" hidden="" id="resumeLink">Download resume</a></section><section class="panel glass" id="contact">
+<div class="section-heading"><h2>Contact</h2></div>
+<div class="contact-links">
+<a aria-label="Email me" class="glass" href="mailto:kishoreganesan049@outlook.com">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+<span>kishoreganesan049@outlook.com</span></a>
+<a aria-label="LinkedIn profile" class="glass" href="https://www.linkedin.com/in/kishore-ganesan-5494bb254/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BLQCN6Zt8SFGsHdRczzbTIw%3D%3D" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+<span>LinkedIn</span></a>
+<a aria-label="Call me" class="glass" href="tel:+919629631087">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"></path></svg>
+<span>+91 96296 31087</span></a>
+<a aria-label="GitHub profile" class="glass" href="https://github.com" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path></svg>
+<span>GitHub</span></a>
+</div>
+<aside aria-label="Profile highlights" class="hero-card glass" id="profile">
+<h2>Profile highlights</h2>
+<div class="quick-facts">
+<div><strong>Focus</strong>Structural analysis &amp; sustainable construction</div>
+<div><strong>Tools</strong>AutoCAD, Revit, Tekla(Learning), Microsoft Office</div>
+<div><strong>Location(Current)</strong>Tiruchirappalli, Tamil Nadu.</div>
+</div>
+</aside></section>
+</main>
+<footer class="wrap">© <span id="year"></span> Kishore G</footer>
+<dialog aria-labelledby="viewerTitle" id="certificateDialog">
+<div class="viewer-head">
+<strong id="viewerTitle">Certificate</strong>
+<button aria-label="Close certificate viewer" id="closeViewer" type="button">Close</button>
+</div>
+<iframe id="certificateFrame" title="Certificate preview"></iframe>
+</dialog>
 
-  <a href="https://www.linkedin.com/in/kishore-ganesan-5494bb254/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BLQCN6Zt8SFGsHdRczzbTIw%3D%3D" target="_blank" rel="noopener" aria-label="LinkedIn Profile" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #0077b5;">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-  </a>
-
-  <a href="tel:+919629631087"Call Me" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #f1eded;">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-  </a>
-
-  <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub Profile" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #f9fafc;">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-  </a>
-
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap">© <span id="year"></span> Kishore G</footer>
-
-  <dialog id="certificateDialog" aria-labelledby="viewerTitle">
-    <div class="viewer-head">
-      <strong id="viewerTitle">Certificate</strong>
-      <button type="button" id="closeViewer" aria-label="Close certificate viewer">Close</button>
-    </div>
-    <iframe id="certificateFrame" title="Certificate preview"></iframe>
-  </dialog>
-
-  <script>
-    // Add each certificate file to the "certificates" folder and set its path below.
-    // Example: file: "certificates/autocad.pdf"
-    const certificates = [
-      {
-        title: "Data Analytics Internship",
-        issuer: "NoviTech R&D Pvt. Ltd., Coimbatore",
-        date: "Oct–Dec 2024",
-        file: ""
-      },
-      {
-        title: "AutoCAD Internship",
-        issuer: "Rinex Technology, E-Cell IIT Bhubaneswar",
-        date: "Jul–Sep 2024",
-        file: ""
-      },
-      {
-        title: "Brain-Computer Interface (BCI) Internship",
-        issuer: "Pantech Prolabs India Pvt. Ltd.",
-        date: "Jun 2025",
-        file: ""
-      },
-      {
-        title: "STAAD.Pro — Civil Engineering Design Mastery Workshop",
-        issuer: "Guha Industrial Solutions, Neyveli",
-        date: "Oct 2024",
-        file: ""
-      },
-      {
-        title: "ArchiCAD",
-        issuer: "Nemetschek Group(Naan Mudhalavan),Graphisoft, India",
-        date: "2026",
-        file: ""
-      },
-      {
-        title: "Optimization Models & Decision Support Systems for National Highways",
-        issuer: "Online workshop, (NIT), Tiruchirappalli",
-        date: "Jun 2026",
-        file: ""
-      },
-      
-      {
-        title: "Piping Design Modelling and Detailing",
-        issuer: "L&T EduTech (Naan Mudhalavan)",
-        date: "2026",
-        file: ""
-      }
-    ];
-
-    const list = document.getElementById("certificateList");
-    const dialog = document.getElementById("certificateDialog");
-    const frame = document.getElementById("certificateFrame");
-
-    certificates.forEach((certificate) => {
-      const card = document.createElement("article");
-      card.className = "certificate";
-
-      const title = document.createElement("h3");
-      title.textContent = certificate.title;
-
-      const issuer = document.createElement("p");
-      issuer.textContent = certificate.issuer;
-
-      const date = document.createElement("p");
-      date.textContent = certificate.date;
-
-      const button = document.createElement("button");
-      button.className = "button";
-      button.type = "button";
-
-      if (certificate.file) {
-        button.textContent = "View certificate";
-        button.addEventListener("click", () => {
-          document.getElementById("viewerTitle").textContent = certificate.title;
-          frame.src = certificate.file;
-          dialog.showModal();
-        });
-      } else {
-        button.textContent = "Certificate file not added";
-        button.disabled = true;
-      }
-
-      card.append(title, issuer, date, button);
-      list.appendChild(card);
-    });
-
-    document.getElementById("closeViewer").addEventListener("click", () => {
-      dialog.close();
-      frame.src = "";
-    });
-
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) {
-        dialog.close();
-        frame.src = "";
-      }
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-</body>
+<script src="script.js"></script></body>
 </html>

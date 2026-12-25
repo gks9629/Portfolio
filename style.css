@@ -1,19 +1,15 @@
-/* Tokens */
-:root{color-scheme:dark;--bg:#08111f;--text:#eaf1fc;--muted:#a9b8cf;--blue:#77aaff;--cyan:#71e2df;--edge:rgba(200,222,255,.16)}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-body{min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 15% 8%,rgba(38,110,232,.32),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(40,208,196,.2),transparent 45%),var(--bg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(150,190,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(150,190,255,.055) 1px,transparent 1px);background-size:40px 40px}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-[tabindex="-1"]:focus{outline:none}
-.orb{position:fixed;z-index:-1;width:340px;height:340px;border-radius:42% 58% 60% 40%;filter:blur(70px);opacity:.22;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
-.orb.one{top:8%;left:-120px;background:#3184ff}
-.orb.two{bottom:8%;right:-120px;background:#35d6c7;animation-delay:-7s}
-@keyframes drift{to{transform:translate(60px,40px) rotate(60deg) scale(1.15)}}
-.glass{border:1px solid var(--edge);background:linear-gradient(140deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 45%,rgba(119,170,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 50px rgba(0,0,0,.28);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
-.wrap{width:min(1080px,calc(100% - 28px));margin:auto}
+/* Landing screen */
+body[data-page="home"]{display:flex;flex-direction:column;justify-content:center;padding:32px 0}
+[data-page="home"] main{order:-1;margin:0 auto}
+[data-page="home"] footer{display:none}
+[data-page="home"] .dock{position:static;transform:none;display:grid;grid-template-columns:repeat(3,1fr);width:min(400px,calc(100% - 28px));margin:36px auto 0;padding:14px;border-radius:36px}
+[data-page="home"] .dock a{min-width:0;white-space:normal;padding:14px 4px}
+.home{text-align:center}
+.home h1{font-size:clamp(3.4rem,15vw,8.5rem);font-weight:800;line-height:1.05;letter-spacing:-.05em;color:transparent;background:linear-gradient(105deg,#fff 20%,#9cc2ff 42%,#71e2df 55%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:sheen 7s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+.truss{display:block;width:min(400px,80%);margin:8px auto 0;fill:none;stroke:var(--cyan);stroke-width:1.2;opacity:.6}
+.truss path{stroke-dasharray:1;animation:draw 1.8s ease both}
+@keyframes draw{from{stroke-dashoffset:1}}
 
 /* Tokens */
 :root{color-scheme:dark;--bg:#08111f;--text:#eaf1fc;--muted:#a9b8cf;--blue:#77aaff;--cyan:#71e2df;--edge:rgba(200,222,255,.16)}

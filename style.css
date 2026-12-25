@@ -103,3 +103,23 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
 .viewer-head button{padding:5px 14px;border:1px solid var(--edge);border-radius:12px;color:#fff;background:transparent;cursor:pointer}
 #certificateFrame{width:100%;height:calc(100% - 62px);border:0;background:#fff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+/* Name slides in from left to right */
+body { overflow-x: hidden; }
+.home h1 {
+  animation: slideName 1.2s ease-out both,
+             sheen 7s ease-in-out 1.2s infinite alternate;
+}
+@keyframes slideName {
+  from { opacity: 0; transform: translateX(-100vw); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Menu box fades in after the name */
+body[data-page="home"] .dock {
+  animation: showMenu 1.2s ease 0.9s both;
+}
+@keyframes showMenu {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}

@@ -1,5 +1,5 @@
 // Set this to your resume path once uploaded, e.g. "resume.pdf"
-const RESUME_FILE = "";
+const RESUME_FILE = "resume.pdf";
 if (RESUME_FILE) {
   const link = document.getElementById("resumeLink");
   link.href = RESUME_FILE = "resume.pdf";

@@ -7,18 +7,7 @@
 .dock a:active{transform:scale(.94)}
 .dock a[aria-current]{color:#fff;border-color:rgba(113,226,223,.45);background:rgba(119,170,255,.22);box-shadow:0 0 22px rgba(113,226,223,.28),inset 0 1px 0 rgba(255,255,255,.3)}
 
-/* Landing screen */
-body[data-page="home"]{display:flex;flex-direction:column;justify-content:center;padding:32px 0}
-[data-page="home"] main{order:-1;margin:0 auto}
-[data-page="home"] footer{display:none}
-[data-page="home"] .dock{position:static;transform:none;display:grid;grid-template-columns:repeat(3,1fr);width:min(400px,calc(100% - 28px));margin:36px auto 0;padding:14px;border-radius:36px}
-[data-page="home"] .dock a{min-width:0;white-space:normal;padding:14px 4px}
-.home{text-align:center}
-.home h1{font-size:clamp(3.4rem,15vw,8.5rem);font-weight:800;line-height:1.05;letter-spacing:-.05em;color:transparent;background:linear-gradient(105deg,#fff 20%,#9cc2ff 42%,#71e2df 55%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:sheen 7s ease-in-out infinite alternate}
-@keyframes sheen{to{background-position:100% 0}}
-.truss{display:block;width:min(400px,80%);margin:8px auto 0;fill:none;stroke:var(--cyan);stroke-width:1.2;opacity:.6}
-.truss path{stroke-dasharray:1;animation:draw 1.8s ease both}
-@keyframes draw{from{stroke-dashoffset:1}}
+
 
 /* Pages */
 main>section:not(.home){margin:24px 0;padding:clamp(20px,4vw,40px);border-radius:32px}

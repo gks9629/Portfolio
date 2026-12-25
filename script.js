@@ -115,18 +115,7 @@ document.querySelectorAll(".software-card").forEach((card) => {
     dialog.addEventListener("close", () => frame.removeAttribute("src"));
 
     document.getElementById("year").textContent = new Date().getFullYear();
-   // Date and time under the name
-const clock = document.createElement("p");
-document.querySelector("#home h1").after(clock);
-
-function updateClock() {
-  clock.textContent = new Date().toLocaleString("en-IN", {
-    weekday: "short", day: "numeric", month: "short", year: "numeric",
-    hour: "2-digit", minute: "2-digit", second: "2-digit"
-  });
-}
-updateClock();
-setInterval(updateClock, 1000);
+   
 
 // Date and time in the footer, on every page
 const footer = document.querySelector("footer");

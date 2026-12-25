@@ -2,7 +2,7 @@
 const RESUME_FILE = "resume.pdf";
 if (RESUME_FILE) {
   const link = document.getElementById("resumeLink");
-  link.href = RESUME_FILE = "resume.pdf";
+  link.href = RESUME_FILE;
   link.hidden = false;
   document.getElementById("resumeNote").hidden = true;
 }

@@ -127,4 +127,19 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+
+// Date and time in the footer, on every page
+const footer = document.querySelector("footer");
+const clock = document.createElement("div");
+footer.append(clock);
+footer.style.setProperty("display", "block", "important"); // show on Home too
+
+function updateClock() {
+  clock.textContent = new Date().toLocaleString("en-IN", {
+    weekday: "short", day: "numeric", month: "short", year: "numeric",
+    hour: "2-digit", minute: "2-digit", second: "2-digit"
+  });
+}
+updateClock();
+setInterval(updateClock, 1000);
   

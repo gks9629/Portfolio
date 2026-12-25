@@ -115,8 +115,7 @@ document.querySelectorAll(".software-card").forEach((card) => {
     dialog.addEventListener("close", () => frame.removeAttribute("src"));
 
     document.getElementById("year").textContent = new Date().getFullYear();
-
-// Date and time under the name
+   // Date and time under the name
 const clock = document.createElement("p");
 document.querySelector("#home h1").after(clock);
 

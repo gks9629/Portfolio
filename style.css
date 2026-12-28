@@ -127,3 +127,10 @@ body[data-page="home"] .dock {
 .quick-facts{display:grid;gap:12px;margin-top:14px;color:var(--muted)}
 .quick-facts strong{display:block;color:var(--text)}
 footer{padding:12px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* Contact icons only */
+#contact .contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:8px 0}
+#contact .contact-links a{flex:0 0 72px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:22px;font-size:28px;color:var(--text);transition:transform .25s,box-shadow .25s,border-color .25s,color .25s}
+#contact .contact-links a:hover,#contact .contact-links a:focus-visible{transform:translateY(-6px) scale(1.08);color:var(--cyan);border-color:var(--cyan);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 26px rgba(113,226,223,.45)}
+#contact .contact-links a:active{transform:scale(.94)}
+@media(max-width:420px){#contact .contact-links{gap:12px}#contact .contact-links a{flex-basis:60px;width:60px;height:60px;border-radius:18px;font-size:24px}}

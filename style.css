@@ -124,3 +124,13 @@ body[data-page="home"] .dock {
   from { clip-path: inset(0 100% 0 0); }
   to   { clip-path: inset(0 0 0 0); }
 }
+
+/* Contact icons only */
+#contact .contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:8px 0}
+#contact .contact-links a{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;transition:transform .25s}
+#contact .contact-links svg{flex:none;width:72px;height:72px;padding:21px;border-radius:24px;border:1px solid rgba(200,222,255,.25);color:#cfeeff;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(119,170,255,.08) 55%,rgba(113,226,223,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.25);transition:box-shadow .25s,border-color .25s}
+#contact .contact-links span{font-size:.82rem;color:var(--muted)}
+#contact .contact-links a:hover,#contact .contact-links a:focus-visible{transform:translateY(-5px)}
+#contact .contact-links a:hover svg,#contact .contact-links a:focus-visible svg{border-color:#71e2df;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 26px rgba(113,226,223,.45)}
+#contact .contact-links a:active{transform:scale(.93)}
+@media(max-width:420px){#contact .contact-links{gap:16px 8px}}

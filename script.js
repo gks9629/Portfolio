@@ -65,10 +65,10 @@ document.querySelectorAll(".software-card").forEach((card) => {
     const certificates = [
       { title: "Data Analytics Internship", issuer: "NoviTech R&D Pvt. Ltd., Coimbatore", date: "Oct–Dec 2024", file: "" },
       { title: "AutoCAD Internship", issuer: "Rinex Technology, E-Cell IIT Bhubaneswar", date: "Jul–Sep 2024", file: "AUTOCAD.jpeg" },
-      { title: "Brain-Computer Interface (BCI) Internship", issuer: "Pantech Prolabs India Pvt. Ltd.", date: "Jun 2025", file: "" },
+      { title: "Brain-Computer Interface (BCI) Internship", issuer: "Pantech Prolabs India Pvt. Ltd.", date: "Jun 2025", file: "BCI.jpeg" },
       { title: "STAAD.Pro — Civil Engineering Design Mastery Workshop", issuer: "Guha Industrial Solutions, Neyveli", date: "Oct 2024", file: "" },
       { title: "ArchiCAD", issuer: "Nemetschek Group(Naan Mudhalavan),Graphisoft, India", date: "2026", file: "" },
-      { title: "Optimization Models & Decision Support Systems for National Highways", issuer: "Online workshop, (NIT), Tiruchirappalli", date: "Jun 2026", file: "" },
+      { title: "Optimization Models & Decision Support Systems for National Highways", issuer: "Online workshop, (NIT), Tiruchirappalli", date: "Jun 2026", file: "NIT.jpeg" },
       { title: "Piping Design Modelling and Detailing", issuer: "L&T EduTech (Naan Mudhalavan)", date: "2026", file: "" }
     ];
 

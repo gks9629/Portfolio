@@ -63,7 +63,7 @@ document.querySelectorAll(".software-card").forEach((card) => {
     // Add each certificate file to the "certificates" folder and set its path below.
     // Example: file: "certificates/autocad.pdf"
     const certificates = [
-      { title: "Data Analytics Internship", issuer: "NoviTech R&D Pvt. Ltd., Coimbatore", date: "Oct–Dec 2024", file: "" },
+      { title: "Data Analytics Internship", issuer: "NoviTech R&D Pvt. Ltd., Coimbatore", date: "Oct–Dec 2024", file: "1750357140106.jpeg" },
       { title: "AutoCAD Internship", issuer: "Rinex Technology, E-Cell IIT Bhubaneswar", date: "Jul–Sep 2024", file: "AUTOCAD.jpeg" },
       { title: "Brain-Computer Interface (BCI) Internship", issuer: "Pantech Prolabs India Pvt. Ltd.", date: "Jun 2025", file: "BCI.jpeg" },
       { title: "STAAD.Pro — Civil Engineering Design Mastery Workshop", issuer: "Guha Industrial Solutions, Neyveli", date: "Oct 2024", file: "" },

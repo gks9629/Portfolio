@@ -64,7 +64,7 @@ document.querySelectorAll(".software-card").forEach((card) => {
     // Example: file: "certificates/autocad.pdf"
     const certificates = [
       { title: "Data Analytics Internship", issuer: "NoviTech R&D Pvt. Ltd., Coimbatore", date: "Oct–Dec 2024", file: "" },
-      { title: "AutoCAD Internship", issuer: "Rinex Technology, E-Cell IIT Bhubaneswar", date: "Jul–Sep 2024", file: "" },
+      { title: "AutoCAD Internship", issuer: "Rinex Technology, E-Cell IIT Bhubaneswar", date: "Jul–Sep 2024", file: "AUTOCAD" },
       { title: "Brain-Computer Interface (BCI) Internship", issuer: "Pantech Prolabs India Pvt. Ltd.", date: "Jun 2025", file: "" },
       { title: "STAAD.Pro — Civil Engineering Design Mastery Workshop", issuer: "Guha Industrial Solutions, Neyveli", date: "Oct 2024", file: "" },
       { title: "ArchiCAD", issuer: "Nemetschek Group(Naan Mudhalavan),Graphisoft, India", date: "2026", file: "" },

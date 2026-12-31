@@ -70,6 +70,7 @@ document.querySelectorAll(".software-card").forEach((card) => {
       { title: "ArchiCAD", issuer: "Nemetschek Group(Naan Mudhalavan),Graphisoft, India", date: "2026", file: "" },
       { title: "Optimization Models & Decision Support Systems for National Highways", issuer: "Online workshop, (NIT), Tiruchirappalli", date: "Jun 2026", file: "NIT.jpeg" },
       { title: "Piping Design Modelling and Detailing", issuer: "L&T EduTech (Naan Mudhalavan)", date: "2026", file: "" }
+      { title: "Internship Trainee", issuer: "Sambandam Spinning Mills Ltd - India", date: "2022", file: "" }
     ];
 
     const list = document.getElementById("certificateList");
